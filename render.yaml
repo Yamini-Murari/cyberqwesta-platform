@@ -1,0 +1,54 @@
+databases:
+  - name: cyberqwesta-db
+    plan: free
+    databaseName: cyberqwesta
+    user: cyberqwesta
+
+services:
+  # Spring Boot Backend (Docker)
+  - type: web
+    name: cyberqwesta-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: PGHOST
+        fromDatabase:
+          name: cyberqwesta-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: cyberqwesta-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: cyberqwesta-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: cyberqwesta-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: cyberqwesta-db
+          property: password
+
+  # React + Vite Frontend (Static Site)
+  - type: web
+    name: cyberqwesta-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://cyberqwesta-backend.onrender.com/api
