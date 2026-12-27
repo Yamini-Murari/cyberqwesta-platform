@@ -7,7 +7,6 @@ A gamified cybersecurity learning arena with interactive missions, phishing/mess
 - **Frontend**: [https://cyberqwesta-frontend.onrender.com](https://cyberqwesta-frontend.onrender.com)
 - **Backend API**: [https://cyberqwesta-backend.onrender.com](https://cyberqwesta-backend.onrender.com)
 
-
 ## Tech Stack
 
 - **Frontend**: React 19, Vite, React Router, React Toastify
