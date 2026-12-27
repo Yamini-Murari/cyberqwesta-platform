@@ -7,7 +7,6 @@ A gamified cybersecurity learning arena with interactive missions, phishing/mess
 - **Frontend**: [https://cyberqwesta-frontend.onrender.com](https://cyberqwesta-frontend.onrender.com)
 - **Backend API**: [https://cyberqwesta-backend.onrender.com](https://cyberqwesta-backend.onrender.com)
 
-> **Note:** Hosted on Render's free tier — the backend may take ~50 seconds to wake up on the first request after inactivity.
 
 ## Tech Stack
 
